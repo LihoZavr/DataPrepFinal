@@ -1,0 +1,50 @@
+{
+  "source_url": "https://anime.significanthobbies.com/search",
+  "started_at": "2026-12-13T15:14:31.922930+00:00",
+  "finished_at": "2026-12-13T15:14:45.873016+00:00",
+  "pages_visited": 8,
+  "cards_per_page": [
+    {
+      "page": 1,
+      "cards": 40
+    },
+    {
+      "page": 2,
+      "cards": 40
+    },
+    {
+      "page": 3,
+      "cards": 40
+    },
+    {
+      "page": 4,
+      "cards": 40
+    },
+    {
+      "page": 5,
+      "cards": 40
+    },
+    {
+      "page": 6,
+      "cards": 40
+    },
+    {
+      "page": 7,
+      "cards": 40
+    },
+    {
+      "page": 8,
+      "cards": 40
+    }
+  ],
+  "cards_seen": 320,
+  "unique_records": 320,
+  "missing_values": {
+    "title": 0,
+    "score_raw": 0,
+    "year_raw": 0,
+    "genres_raw": 0,
+    "format_raw": 0,
+    "members_raw": 0
+  }
+}

@@ -66,9 +66,10 @@ def extract_cards(page, page_number: int, scraped_at: str) -> list[dict]:
     return records
 
 
-def scrape(max_pages: int, headed: bool) -> list[dict]:
+def scrape(max_pages: int, headed: bool) -> tuple[list[dict], list[dict]]:
     scraped_at = datetime.now(timezone.utc).isoformat()
     unique_records = {}
+    page_counts = []
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=not headed)
@@ -91,6 +92,7 @@ def scrape(max_pages: int, headed: bool) -> list[dict]:
                     raise RuntimeError(f"Page {page_number} has no usable anime cards")
                 for record in current:
                     unique_records.setdefault(record["anime_id"], record)
+                page_counts.append({"page": page_number, "cards": len(current)})
                 logging.info(
                     "Page %d: %d cards, %d unique records total",
                     page_number,
@@ -119,7 +121,7 @@ def scrape(max_pages: int, headed: bool) -> list[dict]:
         finally:
             browser.close()
 
-    return list(unique_records.values())
+    return list(unique_records.values()), page_counts
 
 
 def main() -> None:
@@ -132,22 +134,45 @@ def main() -> None:
 
     if args.pages < 1 or args.min_records < 1:
         parser.error("--pages and --min-records must be positive")
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    records = scrape(args.pages, args.headed)
+    output = args.output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        handlers=[logging.StreamHandler(), logging.FileHandler(output.parent / "scraper.log")],
+    )
+    records, page_counts = scrape(args.pages, args.headed)
     if len(records) < args.min_records:
         raise RuntimeError(
             f"Collected {len(records)} unique records, below the required {args.min_records}. "
             "Try more pages or review the site's current filters."
         )
 
-    output = args.output.resolve()
-    output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(output.suffix + ".tmp")
     with temporary.open("w", encoding="utf-8") as file:
         for record in records:
             file.write(json.dumps(record, ensure_ascii=False) + "\n")
     temporary.replace(output)
     logging.info("Saved %d unique records to %s", len(records), output)
+
+    summary = {
+        "source_url": SEARCH_URL,
+        "started_at": records[0]["scraped_at"],
+        "finished_at": datetime.now(timezone.utc).isoformat(),
+        "pages_visited": len(page_counts),
+        "cards_per_page": page_counts,
+        "cards_seen": sum(item["cards"] for item in page_counts),
+        "unique_records": len(records),
+        "missing_values": {
+            field: sum(not record[field] for record in records)
+            for field in ("title", "score_raw", "year_raw", "genres_raw", "format_raw", "members_raw")
+        },
+    }
+    summary_path = output.with_suffix(".meta.json")
+    summary_temporary = summary_path.with_suffix(summary_path.suffix + ".tmp")
+    summary_temporary.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    summary_temporary.replace(summary_path)
+    logging.info("Saved run summary to %s", summary_path)
 
 
 if __name__ == "__main__":

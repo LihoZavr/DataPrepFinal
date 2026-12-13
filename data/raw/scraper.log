@@ -1,0 +1,10 @@
+2026-12-13 20:14:38,513 INFO Page 1: 40 cards, 40 unique records total
+2026-12-13 20:14:39,618 INFO Page 2: 40 cards, 80 unique records total
+2026-12-13 20:14:40,637 INFO Page 3: 40 cards, 120 unique records total
+2026-12-13 20:14:41,729 INFO Page 4: 40 cards, 160 unique records total
+2026-12-13 20:14:42,757 INFO Page 5: 40 cards, 200 unique records total
+2026-12-13 20:14:43,769 INFO Page 6: 40 cards, 240 unique records total
+2026-12-13 20:14:44,765 INFO Page 7: 40 cards, 280 unique records total
+2026-12-13 20:14:45,781 INFO Page 8: 40 cards, 320 unique records total
+2026-12-13 20:14:45,872 INFO Saved 320 unique records to /Users/ctac_/kbtu/DataPreparetion/final-anime/data/raw/anime_raw.jsonl
+2026-12-13 20:14:45,873 INFO Saved run summary to /Users/ctac_/kbtu/DataPreparetion/final-anime/data/raw/anime_raw.meta.json
