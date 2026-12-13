@@ -1,7 +1,7 @@
 {
   "input": "data/raw/anime_raw.jsonl",
   "output": "data/clean/anime_clean.csv",
-  "cleaned_at": "2026-12-13T18:50:55.078215+00:00",
+  "cleaned_at": "2026-12-13T19:11:17.584794+00:00",
   "raw_records": 320,
   "invalid_json_lines": 0,
   "dropped_missing_id_or_title": 0,

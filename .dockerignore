@@ -1,0 +1,4 @@
+.git
+.venv
+airflow/logs
+data

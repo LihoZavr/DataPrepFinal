@@ -230,7 +230,7 @@ def main() -> None:
         len(rows),
         summary["dropped_missing_id_or_title"],
         summary["dropped_duplicates"],
-        args.output,
+        summary["output"],
     )
 
 

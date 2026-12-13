@@ -1,0 +1,43 @@
+[2026-12-13T19:11:16.738+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-13T19:11:16.763+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: anime_pipeline.clean manual__2026-12-13T19:10:12+00:00 [queued]>
+[2026-12-13T19:11:16.779+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: anime_pipeline.clean manual__2026-12-13T19:10:12+00:00 [queued]>
+[2026-12-13T19:11:16.780+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-13T19:11:16.807+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): clean> on 2026-12-13 19:10:12+00:00
+[2026-12-13T19:11:16.817+0000] {standard_task_runner.py:72} INFO - Started process 456 to run task
+[2026-12-13T19:11:16.821+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'anime_pipeline', 'clean', 'manual__2026-12-13T19:10:12+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmpjtp_cxer']
+[2026-12-13T19:11:16.825+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask clean
+[2026-12-13T19:11:16.890+0000] {task_command.py:467} INFO - Running <TaskInstance: anime_pipeline.clean manual__2026-12-13T19:10:12+00:00 [running]> on host 95a438b00677
+[2026-12-13T19:11:17.022+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-prep-team' AIRFLOW_CTX_DAG_ID='anime_pipeline' AIRFLOW_CTX_TASK_ID='clean' AIRFLOW_CTX_EXECUTION_DATE='2026-12-13T19:10:12+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-13T19:10:12+00:00'
+[2026-12-13T19:11:17.024+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-13T19:11:17.056+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-13T19:11:17.058+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -euo pipefail; cd "/opt/airflow/project"; python src/cleaner.py; cat data/clean/anime_clean.meta.json']
+[2026-12-13T19:11:17.078+0000] {subprocess.py:99} INFO - Output:
+[2026-12-13T19:11:17.594+0000] {subprocess.py:106} INFO - 2026-12-13 19:11:17,594 INFO Cleaned 320 raw records into 320 rows (0 dropped, 0 duplicates) -> /opt/airflow/project/data/clean/anime_clean.csv
+[2026-12-13T19:11:17.624+0000] {subprocess.py:106} INFO - {
+[2026-12-13T19:11:17.625+0000] {subprocess.py:106} INFO -   "input": "data/raw/anime_raw.jsonl",
+[2026-12-13T19:11:17.626+0000] {subprocess.py:106} INFO -   "output": "data/clean/anime_clean.csv",
+[2026-12-13T19:11:17.627+0000] {subprocess.py:106} INFO -   "cleaned_at": "2026-12-13T19:11:17.584794+00:00",
+[2026-12-13T19:11:17.628+0000] {subprocess.py:106} INFO -   "raw_records": 320,
+[2026-12-13T19:11:17.629+0000] {subprocess.py:106} INFO -   "invalid_json_lines": 0,
+[2026-12-13T19:11:17.630+0000] {subprocess.py:106} INFO -   "dropped_missing_id_or_title": 0,
+[2026-12-13T19:11:17.631+0000] {subprocess.py:106} INFO -   "dropped_duplicates": 0,
+[2026-12-13T19:11:17.632+0000] {subprocess.py:106} INFO -   "clean_records": 320,
+[2026-12-13T19:11:17.633+0000] {subprocess.py:106} INFO -   "null_values": {
+[2026-12-13T19:11:17.634+0000] {subprocess.py:106} INFO -     "anime_id": 0,
+[2026-12-13T19:11:17.635+0000] {subprocess.py:106} INFO -     "title": 0,
+[2026-12-13T19:11:17.636+0000] {subprocess.py:106} INFO -     "score": 0,
+[2026-12-13T19:11:17.637+0000] {subprocess.py:106} INFO -     "year": 0,
+[2026-12-13T19:11:17.638+0000] {subprocess.py:106} INFO -     "format": 0,
+[2026-12-13T19:11:17.639+0000] {subprocess.py:106} INFO -     "genres": 0,
+[2026-12-13T19:11:17.640+0000] {subprocess.py:106} INFO -     "members": 0,
+[2026-12-13T19:11:17.641+0000] {subprocess.py:106} INFO -     "source_url": 0,
+[2026-12-13T19:11:17.642+0000] {subprocess.py:106} INFO -     "scraped_at": 0
+[2026-12-13T19:11:17.643+0000] {subprocess.py:106} INFO -   },
+[2026-12-13T19:11:17.644+0000] {subprocess.py:106} INFO -   "missing_value_rule": "Rows without anime_id or title are dropped; other empty or unparseable fields are stored as NULL. Values are never imputed."
+[2026-12-13T19:11:17.645+0000] {subprocess.py:106} INFO - }
+[2026-12-13T19:11:17.646+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-13T19:11:17.685+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-13T19:11:17.686+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=anime_pipeline, task_id=clean, run_id=manual__2026-12-13T19:10:12+00:00, execution_date=20261213T191012, start_date=20261213T191116, end_date=20261213T191117
+[2026-12-13T19:11:17.764+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-13T19:11:17.793+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-13T19:11:17.802+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

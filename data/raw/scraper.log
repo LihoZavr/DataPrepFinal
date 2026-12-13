@@ -8,3 +8,23 @@
 2026-12-13 20:14:45,781 INFO Page 8: 40 cards, 320 unique records total
 2026-12-13 20:14:45,872 INFO Saved 320 unique records to /Users/ctac_/kbtu/DataPreparetion/final-anime/data/raw/anime_raw.jsonl
 2026-12-13 20:14:45,873 INFO Saved run summary to /Users/ctac_/kbtu/DataPreparetion/final-anime/data/raw/anime_raw.meta.json
+2026-12-13 19:10:15,580 INFO Page 1: 40 cards, 40 unique records total
+2026-12-13 19:10:17,003 INFO Page 2: 40 cards, 80 unique records total
+2026-12-13 19:10:18,345 INFO Page 3: 40 cards, 120 unique records total
+2026-12-13 19:10:19,704 INFO Page 4: 40 cards, 160 unique records total
+2026-12-13 19:10:20,994 INFO Page 5: 40 cards, 200 unique records total
+2026-12-13 19:10:22,280 INFO Page 6: 40 cards, 240 unique records total
+2026-12-13 19:10:23,552 INFO Page 7: 40 cards, 280 unique records total
+2026-12-13 19:10:24,741 INFO Page 8: 40 cards, 320 unique records total
+2026-12-13 19:10:24,915 INFO Saved 320 unique records to /opt/airflow/project/data/raw/anime_raw.jsonl
+2026-12-13 19:10:24,931 INFO Saved run summary to /opt/airflow/project/data/raw/anime_raw.meta.json
+2026-12-13 19:10:57,784 INFO Page 1: 40 cards, 40 unique records total
+2026-12-13 19:10:59,206 INFO Page 2: 40 cards, 80 unique records total
+2026-12-13 19:11:00,693 INFO Page 3: 40 cards, 120 unique records total
+2026-12-13 19:11:02,018 INFO Page 4: 40 cards, 160 unique records total
+2026-12-13 19:11:03,389 INFO Page 5: 40 cards, 200 unique records total
+2026-12-13 19:11:04,693 INFO Page 6: 40 cards, 240 unique records total
+2026-12-13 19:11:06,028 INFO Page 7: 40 cards, 280 unique records total
+2026-12-13 19:11:07,344 INFO Page 8: 40 cards, 320 unique records total
+2026-12-13 19:11:07,562 INFO Saved 320 unique records to /opt/airflow/project/data/raw/anime_raw.jsonl
+2026-12-13 19:11:07,577 INFO Saved run summary to /opt/airflow/project/data/raw/anime_raw.meta.json

@@ -1,0 +1,31 @@
+[2026-12-13T19:10:10.182+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-13T19:10:10.204+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: anime_pipeline.scrape scheduled__2026-12-12T00:00:00+00:00 [queued]>
+[2026-12-13T19:10:10.218+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: anime_pipeline.scrape scheduled__2026-12-12T00:00:00+00:00 [queued]>
+[2026-12-13T19:10:10.219+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-13T19:10:10.257+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): scrape> on 2026-12-12 00:00:00+00:00
+[2026-12-13T19:10:10.267+0000] {standard_task_runner.py:72} INFO - Started process 130 to run task
+[2026-12-13T19:10:10.277+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'anime_pipeline', 'scrape', 'scheduled__2026-12-12T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp63ba3mbt']
+[2026-12-13T19:10:10.283+0000] {standard_task_runner.py:105} INFO - Job 3: Subtask scrape
+[2026-12-13T19:10:10.373+0000] {task_command.py:467} INFO - Running <TaskInstance: anime_pipeline.scrape scheduled__2026-12-12T00:00:00+00:00 [running]> on host 95a438b00677
+[2026-12-13T19:10:10.518+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-prep-team' AIRFLOW_CTX_DAG_ID='anime_pipeline' AIRFLOW_CTX_TASK_ID='scrape' AIRFLOW_CTX_EXECUTION_DATE='2026-12-12T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-12T00:00:00+00:00'
+[2026-12-13T19:10:10.520+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-13T19:10:10.620+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-13T19:10:10.622+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -euo pipefail; cd "/opt/airflow/project"; python src/scraper.py; echo "raw lines: $(wc -l < data/raw/anime_raw.jsonl)"']
+[2026-12-13T19:10:10.640+0000] {subprocess.py:99} INFO - Output:
+[2026-12-13T19:10:15.580+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:15,580 INFO Page 1: 40 cards, 40 unique records total
+[2026-12-13T19:10:17.003+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:17,003 INFO Page 2: 40 cards, 80 unique records total
+[2026-12-13T19:10:18.346+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:18,345 INFO Page 3: 40 cards, 120 unique records total
+[2026-12-13T19:10:19.704+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:19,704 INFO Page 4: 40 cards, 160 unique records total
+[2026-12-13T19:10:20.994+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:20,994 INFO Page 5: 40 cards, 200 unique records total
+[2026-12-13T19:10:22.280+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:22,280 INFO Page 6: 40 cards, 240 unique records total
+[2026-12-13T19:10:23.552+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:23,552 INFO Page 7: 40 cards, 280 unique records total
+[2026-12-13T19:10:24.741+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:24,741 INFO Page 8: 40 cards, 320 unique records total
+[2026-12-13T19:10:24.915+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:24,915 INFO Saved 320 unique records to /opt/airflow/project/data/raw/anime_raw.jsonl
+[2026-12-13T19:10:24.931+0000] {subprocess.py:106} INFO - 2026-12-13 19:10:24,931 INFO Saved run summary to /opt/airflow/project/data/raw/anime_raw.meta.json
+[2026-12-13T19:10:25.032+0000] {subprocess.py:106} INFO - raw lines: 320
+[2026-12-13T19:10:25.034+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-13T19:10:25.076+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-13T19:10:25.077+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=anime_pipeline, task_id=scrape, run_id=scheduled__2026-12-12T00:00:00+00:00, execution_date=20261212T000000, start_date=20261213T191010, end_date=20261213T191025
+[2026-12-13T19:10:25.140+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-13T19:10:25.180+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-13T19:10:25.193+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

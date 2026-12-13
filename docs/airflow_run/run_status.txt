@@ -1,0 +1,16 @@
+# airflow dags list-runs -d anime_pipeline
+dag_id          run_id                                state    execution_date             start_date                        end_date
+anime_pipeline  manual__2026-12-13T19:10:12+00:00     success  2026-12-13T19:10:12+00:00  2026-12-13T19:10:45.884104+00:00  2026-12-13T19:11:28.628747+00:00
+anime_pipeline  scheduled__2026-12-12T00:00:00+00:00  success  2026-12-12T00:00:00+00:00  2026-12-13T19:10:02.723434+00:00  2026-12-13T19:10:44.810464+00:00
+
+# airflow tasks states-for-dag-run anime_pipeline manual__2026-12-13T19:10:12+00:00
+dag_id          execution_date             task_id    state    start_date                        end_date
+anime_pipeline  2026-12-13T19:10:12+00:00  scrape     success  2026-12-13T19:10:52.826694+00:00  2026-12-13T19:11:07.750969+00:00
+anime_pipeline  2026-12-13T19:10:12+00:00  clean      success  2026-12-13T19:11:16.764781+00:00  2026-12-13T19:11:17.686594+00:00
+anime_pipeline  2026-12-13T19:10:12+00:00  load       success  2026-12-13T19:11:26.127662+00:00  2026-12-13T19:11:27.383079+00:00
+
+# airflow tasks states-for-dag-run anime_pipeline scheduled__2026-12-12T00:00:00+00:00
+dag_id          execution_date             task_id    state    start_date                        end_date
+anime_pipeline  2026-12-12T00:00:00+00:00  scrape     success  2026-12-13T19:10:10.206048+00:00  2026-12-13T19:10:25.077308+00:00
+anime_pipeline  2026-12-12T00:00:00+00:00  clean      success  2026-12-13T19:10:33.517585+00:00  2026-12-13T19:10:34.440434+00:00
+anime_pipeline  2026-12-12T00:00:00+00:00  load       success  2026-12-13T19:10:42.466599+00:00  2026-12-13T19:10:43.657619+00:00

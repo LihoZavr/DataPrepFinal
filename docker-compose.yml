@@ -1,0 +1,15 @@
+services:
+  airflow:
+    build: .
+    image: anime-pipeline-airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "True"
+      ANIME_PROJECT_DIR: /opt/airflow/project
+    volumes:
+      - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py:ro
+      - .:/opt/airflow/project
+      - ./airflow/logs:/opt/airflow/logs
