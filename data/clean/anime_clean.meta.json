@@ -1,0 +1,22 @@
+{
+  "input": "data/raw/anime_raw.jsonl",
+  "output": "data/clean/anime_clean.csv",
+  "cleaned_at": "2026-12-13T18:50:55.078215+00:00",
+  "raw_records": 320,
+  "invalid_json_lines": 0,
+  "dropped_missing_id_or_title": 0,
+  "dropped_duplicates": 0,
+  "clean_records": 320,
+  "null_values": {
+    "anime_id": 0,
+    "title": 0,
+    "score": 0,
+    "year": 0,
+    "format": 0,
+    "genres": 0,
+    "members": 0,
+    "source_url": 0,
+    "scraped_at": 0
+  },
+  "missing_value_rule": "Rows without anime_id or title are dropped; other empty or unparseable fields are stored as NULL. Values are never imputed."
+}
